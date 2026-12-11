@@ -2,10 +2,10 @@
 <html lang="zh-TW" class="dark">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>OBSIDIAN // V3.5 (8-WEEK BLOCK)</title>
+<title>OBSIDIAN // V3.6 (8-WEEK BLOCK)</title>
 <style>
   :root {
     --bg: #050506;
@@ -19,6 +19,7 @@
     --cut: #00f0ff;
     --top-tag: #ff3366;
     --deload-tag: #10b981;
+    --skip-tag: #f59e0b;
     --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
     --font-mono: "SF Mono", "JetBrains Mono", "Roboto Mono", monospace;
   }
@@ -34,11 +35,12 @@
     background-color: var(--bg);
     color: var(--text);
     font-family: var(--font-sans);
-    padding-bottom: 115px;
+    padding-bottom: calc(122px + env(safe-area-inset-bottom, 0px));
     max-width: 460px;
     margin: 0 auto;
     min-height: 100vh;
     overflow-x: hidden;
+    font-variant-numeric: tabular-nums;
   }
 
   /* Header */
@@ -234,6 +236,92 @@
 
   .day-btn.all-done .day-dot {
     opacity: 1;
+  }
+
+  .day-btn.is-skipped {
+    border-color: rgba(245, 158, 11, 0.35);
+  }
+
+  .day-btn.is-skipped .day-dot {
+    opacity: 1;
+    background: var(--skip-tag);
+    box-shadow: 0 0 6px var(--skip-tag);
+  }
+
+  .day-btn.is-hold .d-label::after {
+    content: "·鎖";
+    color: var(--skip-tag);
+    font-weight: 800;
+  }
+
+  /* Today Progress & Status Banners */
+  .progress-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 10px 14px;
+    margin-bottom: 10px;
+  }
+
+  .progress-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    color: var(--muted);
+    margin-bottom: 6px;
+  }
+
+  .progress-meta strong {
+    color: var(--accent);
+  }
+
+  .progress-track {
+    width: 100%;
+    height: 5px;
+    background: var(--surface);
+    border-radius: 99px;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: var(--accent);
+    border-radius: 99px;
+    transition: width 0.25s ease;
+  }
+
+  .progress-fill.skipped {
+    background: var(--skip-tag);
+  }
+
+  .status-banner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    background: rgba(245, 158, 11, 0.1);
+    border: 1px solid rgba(245, 158, 11, 0.4);
+    border-radius: 12px;
+    padding: 10px 12px;
+    margin-bottom: 12px;
+    font-size: 0.76rem;
+    line-height: 1.45;
+    color: #fde68a;
+  }
+
+  .status-banner-btn {
+    flex-shrink: 0;
+    background: rgba(245, 158, 11, 0.18);
+    border: 1px solid rgba(245, 158, 11, 0.55);
+    color: #fef3c7;
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    font-weight: 800;
+    padding: 5px 8px;
+    border-radius: 7px;
+    cursor: pointer;
   }
 
   /* Main Content */
@@ -558,6 +646,90 @@
     cursor: pointer;
   }
 
+  .mini-btn.danger {
+    color: #f87171;
+    border-color: rgba(248, 113, 113, 0.35);
+  }
+
+  .add-ex-btn {
+    width: 100%;
+    background: transparent;
+    border: 1px dashed var(--border);
+    color: var(--muted);
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    font-weight: 800;
+    padding: 11px;
+    border-radius: 12px;
+    cursor: pointer;
+    margin-bottom: 10px;
+    transition: all 0.2s;
+  }
+
+  .add-ex-btn:active {
+    border-color: var(--accent);
+    color: var(--accent);
+    background: rgba(204, 255, 0, 0.05);
+  }
+
+  .form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-top: 10px;
+  }
+
+  .form-field {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .form-field.full {
+    grid-column: 1 / -1;
+  }
+
+  .form-label {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    color: var(--muted);
+  }
+
+  .form-input {
+    width: 100%;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    color: var(--text);
+    font-family: var(--font-mono);
+    font-size: 0.88rem;
+    font-weight: 700;
+    padding: 8px 10px;
+    border-radius: 8px;
+    outline: none;
+  }
+
+  .form-input:focus {
+    border-color: var(--accent);
+  }
+
+  .form-check-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.78rem;
+    color: var(--text);
+    margin-top: 4px;
+    cursor: pointer;
+  }
+
+  .day-action-group {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 8px;
+    margin-top: 6px;
+    margin-bottom: 16px;
+  }
+
   .finish-day-btn {
     width: 100%;
     background: var(--surface);
@@ -569,8 +741,6 @@
     padding: 13px;
     border-radius: 12px;
     cursor: pointer;
-    margin-top: 6px;
-    margin-bottom: 16px;
     transition: all 0.2s;
   }
 
@@ -578,6 +748,189 @@
     background: rgba(204, 255, 0, 0.12);
     border-color: var(--accent);
     color: var(--accent);
+  }
+
+  .skip-day-btn {
+    background: rgba(245, 158, 11, 0.08);
+    border: 1px solid rgba(245, 158, 11, 0.35);
+    color: var(--skip-tag);
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    font-weight: 800;
+    padding: 13px 12px;
+    border-radius: 12px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.2s;
+  }
+
+  .skip-day-btn.active {
+    background: rgba(245, 158, 11, 0.2);
+    border-color: var(--skip-tag);
+    color: #fef3c7;
+  }
+
+  /* Stats Visuals */
+  .cycle-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+    margin-top: 10px;
+  }
+
+  .cycle-pill {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 6px 4px;
+    text-align: center;
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    color: var(--muted);
+  }
+
+  .cycle-pill.deload {
+    border-color: rgba(16, 185, 129, 0.35);
+    color: var(--deload-tag);
+  }
+
+  .cycle-pill.current {
+    border-color: var(--accent);
+    background: rgba(204, 255, 0, 0.1);
+    color: var(--accent);
+    font-weight: 900;
+  }
+
+  .cycle-pill.current.deload {
+    border-color: var(--deload-tag);
+    background: rgba(16, 185, 129, 0.15);
+    color: var(--deload-tag);
+  }
+
+  .cycle-pill .cp-sub {
+    display: block;
+    font-family: var(--font-sans);
+    font-size: 0.62rem;
+    margin-top: 2px;
+    opacity: 0.85;
+  }
+
+  .chart-box {
+    margin: 10px 0 12px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 8px 6px;
+  }
+
+  .lift-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-top: 10px;
+  }
+
+  .lift-tile {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 8px;
+    text-align: center;
+  }
+
+  .lift-tile-name {
+    font-size: 0.68rem;
+    color: var(--muted);
+    margin-bottom: 4px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .lift-tile-val {
+    font-family: var(--font-mono);
+    font-size: 1.05rem;
+    font-weight: 900;
+    color: var(--accent);
+  }
+
+  .lift-tile-sub {
+    font-family: var(--font-mono);
+    font-size: 0.64rem;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+
+  .bw-del-btn {
+    background: transparent;
+    border: none;
+    color: var(--muted);
+    font-size: 0.78rem;
+    cursor: pointer;
+    padding: 0 4px;
+    margin-left: 6px;
+  }
+
+  .bw-del-btn:active {
+    color: #ef4444;
+  }
+
+  .plate-presets {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 10px;
+  }
+
+  .plate-chip {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--text);
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 4px 8px;
+    border-radius: 6px;
+    cursor: pointer;
+  }
+
+  .plate-chip.active {
+    border-color: var(--accent);
+    color: var(--accent);
+    background: rgba(204, 255, 0, 0.1);
+  }
+
+  /* Toast */
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: calc(108px + env(safe-area-inset-bottom, 0px));
+    transform: translateX(-50%) translateY(14px);
+    background: rgba(24, 24, 28, 0.96);
+    border: 1px solid var(--accent);
+    color: var(--text);
+    font-family: var(--font-sans);
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 9px 14px;
+    border-radius: 10px;
+    z-index: 120;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+    max-width: 90vw;
+    text-align: center;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+  }
+
+  .toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+
+  .toast.warn {
+    border-color: var(--skip-tag);
+    color: #fde68a;
   }
 
   /* Bottom Bar */
@@ -590,9 +943,44 @@
     max-width: 460px;
     background: rgba(10, 10, 12, 0.95);
     backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
     border-top: 1px solid var(--border);
-    padding: 10px 16px 14px;
+    padding: 10px 16px calc(14px + env(safe-area-inset-bottom, 0px));
     z-index: 50;
+  }
+
+  .timer-progress {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 2px;
+    width: 0%;
+    background: var(--accent);
+    transition: width 0.25s linear;
+    pointer-events: none;
+  }
+
+  .plate-custom-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 10px;
+  }
+
+  .plate-warmup-box {
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top: 1px dashed var(--border);
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--muted);
+    line-height: 1.65;
+  }
+
+  .plate-warmup-title {
+    color: var(--accent);
+    font-weight: 800;
+    margin-bottom: 4px;
   }
 
   .timer-row {
@@ -729,20 +1117,41 @@
   <!-- WORKOUT VIEW -->
   <div id="paneWorkout" class="view-pane active">
     <div id="workoutList"></div>
-    <button class="finish-day-btn" id="btnFinishDay" onclick="toggleTodayWorkout()">✓ 完成今日訓練</button>
+    <button class="add-ex-btn" id="btnAddEx" onclick="openAddExModal()">+ 新增今日動作</button>
+    <div class="day-action-group">
+      <button class="finish-day-btn" id="btnFinishDay" onclick="toggleTodayWorkout()">✓ 完成今日訓練</button>
+      <button class="skip-day-btn" id="btnSkipDay" onclick="toggleSkipDay()">⏭ 跳過今日</button>
+    </div>
   </div>
 
   <!-- STATS & HISTORY VIEW -->
   <div id="paneStats" class="view-pane">
     <div class="ex-card">
       <div class="ex-top">
+        <span class="ex-name">8 週週期進度總覽</span>
+        <span class="e1rm-badge" id="cycleBadge">BLOCK 1</span>
+      </div>
+      <div class="cycle-grid" id="cycleGrid"></div>
+    </div>
+
+    <div class="ex-card">
+      <div class="ex-top">
+        <span class="ex-name">主力複合動作 1RM 估算</span>
+        <span class="e1rm-badge">Epley 公式</span>
+      </div>
+      <div class="lift-grid" id="mainLiftsGrid"></div>
+    </div>
+
+    <div class="ex-card">
+      <div class="ex-top">
         <span class="ex-name">空腹體重追蹤 (183cm)</span>
         <span class="e1rm-badge">基準 79.6kg</span>
       </div>
-      <div style="display:flex; gap:8px; margin-bottom:12px; margin-top:8px;">
-        <input type="number" step="0.1" id="bwIn" class="set-input" placeholder="今日體重 (kg)" style="text-align:left; padding-left:12px;">
+      <div style="display:flex; gap:8px; margin-bottom:10px; margin-top:8px;">
+        <input type="number" step="0.1" inputmode="decimal" id="bwIn" class="set-input" placeholder="今日體重 (kg)" style="text-align:left; padding-left:12px;">
         <button class="set-check" style="width:80px; background:var(--accent); color:#000;" onclick="addBw()">紀錄</button>
       </div>
+      <div class="chart-box" id="bwChart"></div>
       <div id="bwList" style="font-family:var(--font-mono); font-size:0.8rem; color:var(--muted);"></div>
     </div>
 
@@ -765,12 +1174,28 @@
       <div class="ex-top">
         <span class="ex-name">跨週歷史推進紀錄</span>
       </div>
+      <div class="chart-box" id="volChart" style="display:none;"></div>
       <div id="weekHistoryList" style="font-family:var(--font-mono); font-size:0.78rem; color:var(--muted); margin-top:6px;"></div>
     </div>
   </div>
 
-  <!-- JSON EDITOR VIEW -->
+  <!-- JSON EDITOR & BACKUP VIEW -->
   <div id="paneEdit" class="view-pane">
+    <div class="ex-card">
+      <div class="ex-top">
+        <span class="ex-name">資料備份與還原</span>
+        <span class="e1rm-badge">防清除遺失</span>
+      </div>
+      <div style="font-size:0.75rem; color:var(--muted); line-height:1.5; margin:6px 0 10px;">
+        定期匯出完整 JSON 備份檔（含週次、體重、跨週歷史與課表），換手機或清除瀏覽器快取後可一鍵還原。
+      </div>
+      <div style="display:flex; gap:8px;">
+        <button class="set-check" style="flex:1; background:var(--accent); color:#000; font-size:0.82rem;" onclick="exportBackup()">⬇ 匯出備份 (.json)</button>
+        <button class="set-check" style="flex:1; font-size:0.82rem;" onclick="document.getElementById('backupFileIn').click()">⬆ 匯入還原</button>
+        <input type="file" id="backupFileIn" accept=".json,application/json" style="display:none;" onchange="importBackup(event)">
+      </div>
+    </div>
+
     <div class="ex-card">
       <div class="ex-top">
         <span class="ex-name">課表結構編輯</span>
@@ -791,19 +1216,85 @@
       <span class="ex-name" id="pmTitle">槓片配重</span>
       <span class="e1rm-badge" id="pmSub"></span>
     </div>
+    <div class="plate-presets" id="pmPresets"></div>
+    <div class="plate-custom-row">
+      <button class="plate-chip" onclick="adjustPlateWeight(-2.5)">-2.5</button>
+      <input type="number" step="0.5" inputmode="decimal" id="pmWeightIn" class="form-input" style="text-align:center; padding:5px 6px; font-size:0.84rem;" oninput="onPlateInput(this.value)">
+      <button class="plate-chip" onclick="adjustPlateWeight(2.5)">+2.5</button>
+    </div>
     <div class="plate-box" id="pmVisual"></div>
     <div id="pmText" style="font-family:var(--font-mono); font-size:0.82rem; text-align:center; color:var(--text);"></div>
+    <div class="plate-warmup-box" id="pmWarmup" style="display:none;"></div>
   </div>
 </div>
 
+<!-- ADD EXERCISE MODAL -->
+<div class="modal" id="addExModal" onclick="this.classList.remove('show')">
+  <div class="modal-card" onclick="event.stopPropagation()">
+    <div class="ex-top">
+      <span class="ex-name" id="exModalTitle">新增訓練動作</span>
+      <span class="e1rm-badge" id="addExDayBadge"></span>
+    </div>
+    <div class="form-grid">
+      <div class="form-field full">
+        <label class="form-label" for="newExName">動作名稱</label>
+        <input type="text" id="newExName" class="form-input" placeholder="例如：懸垂舉腿 / 啞鈴飛鳥">
+      </div>
+      <div class="form-field">
+        <label class="form-label" for="newExWeight">起始重量 (kg)</label>
+        <input type="number" step="0.5" inputmode="decimal" id="newExWeight" class="form-input" value="20">
+      </div>
+      <div class="form-field">
+        <label class="form-label" for="newExSets">預設組數</label>
+        <input type="number" inputmode="numeric" id="newExSets" class="form-input" value="3">
+      </div>
+      <div class="form-field">
+        <label class="form-label" for="newExMin">次數下限</label>
+        <input type="number" inputmode="numeric" id="newExMin" class="form-input" value="8">
+      </div>
+      <div class="form-field">
+        <label class="form-label" for="newExMax">次數上限</label>
+        <input type="number" inputmode="numeric" id="newExMax" class="form-input" value="12">
+      </div>
+      <div class="form-field">
+        <label class="form-label" for="newExInc">每次增重 (0=心肺)</label>
+        <input type="number" step="0.25" inputmode="decimal" id="newExInc" class="form-input" value="2.5">
+      </div>
+      <div class="form-field">
+        <label class="form-label" for="newExRest">組間休息 (秒)</label>
+        <input type="number" step="15" inputmode="numeric" id="newExRest" class="form-input" value="90">
+      </div>
+      <div class="form-field full">
+        <label class="form-label" for="newExTip">動作提醒 (選填)</label>
+        <input type="text" id="newExTip" class="form-input" placeholder="例如：頂峰停頓 1 秒、控制離心">
+      </div>
+      <div class="form-field full">
+        <label class="form-check-row">
+          <input type="checkbox" id="newExIsBar">
+          <span>槓鈴動作（啟用槓片配重計算器）</span>
+        </label>
+      </div>
+    </div>
+    <div style="display:flex; gap:8px; margin-top:14px;">
+      <button class="set-check" id="exModalSubmitBtn" style="flex:1; background:var(--accent); color:#000; font-size:0.85rem;" onclick="confirmAddExercise()">加入今日課表</button>
+      <button class="set-check" style="width:78px; font-size:0.8rem;" onclick="document.getElementById('addExModal').classList.remove('show')">取消</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
 <!-- BOTTOM DOCK -->
 <div class="bottom-bar">
+  <div class="timer-progress" id="timerProgress"></div>
   <div class="timer-row">
     <span class="timer-num" id="clock">00:00</span>
     <div class="timer-btns">
       <button class="t-chip" onclick="runTimer(60)">60s</button>
       <button class="t-chip" onclick="runTimer(90)">90s</button>
       <button class="t-chip" onclick="runTimer(180)">3m</button>
+      <button class="t-chip" onclick="addTimerSec(30)" style="color:var(--accent);">+30s</button>
       <button class="t-chip" onclick="stopTimer()" style="color:#ef4444;">✕</button>
     </div>
   </div>
@@ -816,10 +1307,11 @@
 
 <script>
 const DEFAULT_TIPS = {
-  '槓鈴背深蹲': '核心腹內壓吸飽，膝蓋順著腳尖方向推開，第1組保留體力給TOP組',
-  '羅馬尼亞硬舉 (RDL)': '屁股往後推感受腿後拉伸，槓鈴貼緊大腿與小腿，下背絕對鎖死不圓背',
-  '器械/滑輪髖外展': '骨盆穩定貼緊椅背，頂峰停頓 1 秒感受臀中肌收縮',
-  '器械/滑輪髖內收': '離心階段放慢 2 秒，控制內收肌群張力不彈震',
+  '槓鈴負重深蹲跳': '輕重量（20–30% 深蹲 1RM）追求最大起跳高度與速度，每次落地屈膝緩衝停穩再跳，組間休息足 2 分鐘確保爆發品質',
+  '槓鈴背深蹲': '彈跳力量導向：離心控制下蹲，底部瞬間全力爆發蹬地起立（追求向心速度而非力竭），膝蓋順腳尖推開',
+  '羅馬尼亞硬舉 (RDL)': '屁股往後推充分拉伸膕繩肌，起身時臀部爆發前頂鎖定，強化垂直跳伸髖力矩，下背鎖死不圓背',
+  '槓鈴保加利亞分腿蹲': '專攻籃球單腳起跳爆發力＋後腳髖屈肌動態拉伸！下放控制穩定、起立瞬間全力加速，次數為單腳次數',
+  '負重哥薩克深蹲 (髖靈活度)': '胸前抱輕啞鈴/壺鈴側蹲到底，支撐腳全掌貼地、伸直腳腳尖朝上，底部停頓 1 秒深度打開髖內收與外旋角度（單邊次數）',
   '平板槓鈴臥推': '肩胛骨後收下壓鎖在椅面，手肘夾角約 45-60 度，腳掌踩實地面發力',
   '坐姿啞鈴肩推': '小臂垂直地面，肋骨下壓不拱腰，啞鈴下放至耳垂高度',
   '上斜啞鈴臥推': '椅背約 30 度最吃上胸，離心充分拉開胸大肌鎖骨部',
@@ -866,45 +1358,50 @@ const DEFAULT_DATA = {
   undoStack: [],
   days: [
     {
-      name: '週一', title: '功能腿', isBall: false, dayDone: false,
-      warmup: { name: '高腳杯深蹲停留 + 髖 90/90', sub: '2組 × 8次', done: false },
+      name: '週一', title: '彈跳腿', isBall: false, dayDone: false,
+      warmup: { name: '髖 90/90 轉換 + 世界最偉大伸展 + 徒手哥薩克', sub: '2組 × 每邊6次（約8分鐘，解鎖髖關節）', done: false },
       exercises: [
         {
-          name: '槓鈴背深蹲', isBar: true, inc: 2.5, rest: 180, targetMin: 5, targetMax: 7,
+          name: '槓鈴負重深蹲跳', isBar: true, inc: 2.5, rest: 120, targetMin: 3, targetMax: 4,
+          tip: DEFAULT_TIPS['槓鈴負重深蹲跳'],
+          sets: [
+            { tag: 'S', prevW: 25, prevR: 3, w: null, r: null, done: false },
+            { tag: 'S', prevW: 25, prevR: 3, w: null, r: null, done: false },
+            { tag: 'S', prevW: 25, prevR: 3, w: null, r: null, done: false }
+          ]
+        },
+        {
+          name: '槓鈴背深蹲', isBar: true, inc: 2.5, rest: 180, targetMin: 3, targetMax: 5,
           tip: DEFAULT_TIPS['槓鈴背深蹲'],
           sets: [
-            { tag: 'S', prevW: 75, prevR: 5, w: null, r: null, done: false },
-            { tag: 'TOP', prevW: 87.5, prevR: 3, w: null, r: null, done: false },
-            { tag: 'BACK', prevW: 77.5, prevR: 5, w: null, r: null, done: false },
-            { tag: 'BACK', prevW: 75, prevR: 6, w: null, r: null, done: false }
+            { tag: 'S', prevW: 82.5, prevR: 3, w: null, r: null, done: false },
+            { tag: 'TOP', prevW: 95, prevR: 3, w: null, r: null, done: false },
+            { tag: 'BACK', prevW: 80, prevR: 4, w: null, r: null, done: false }
           ]
         },
         {
-          name: '羅馬尼亞硬舉 (RDL)', isBar: true, inc: 2.5, rest: 120, targetMin: 8, targetMax: 10,
+          name: '羅馬尼亞硬舉 (RDL)', isBar: true, inc: 2.5, rest: 120, targetMin: 5, targetMax: 7,
           tip: DEFAULT_TIPS['羅馬尼亞硬舉 (RDL)'],
           sets: [
-            { tag: 'S', prevW: 65, prevR: 8, w: null, r: null, done: false },
-            { tag: 'TOP', prevW: 75, prevR: 4, w: null, r: null, done: false },
-            { tag: 'BACK', prevW: 67.5, prevR: 8, w: null, r: null, done: false },
-            { tag: 'BACK', prevW: 67.5, prevR: 8, w: null, r: null, done: false }
+            { tag: 'S', prevW: 70, prevR: 5, w: null, r: null, done: false },
+            { tag: 'TOP', prevW: 80, prevR: 4, w: null, r: null, done: false },
+            { tag: 'BACK', prevW: 72.5, prevR: 5, w: null, r: null, done: false }
           ]
         },
         {
-          name: '器械/滑輪髖外展', isBar: false, inc: 2.0, rest: 60, targetMin: 12, targetMax: 15,
-          tip: DEFAULT_TIPS['器械/滑輪髖外展'],
+          name: '槓鈴保加利亞分腿蹲', isBar: true, inc: 2.5, rest: 90, targetMin: 5, targetMax: 6,
+          tip: DEFAULT_TIPS['槓鈴保加利亞分腿蹲'],
           sets: [
-            { tag: 'S', prevW: 45, prevR: 13, w: null, r: null, done: false },
-            { tag: 'S', prevW: 45, prevR: 13, w: null, r: null, done: false },
-            { tag: 'S', prevW: 45, prevR: 12, w: null, r: null, done: false }
+            { tag: 'S', prevW: 40, prevR: 5, w: null, r: null, done: false },
+            { tag: 'S', prevW: 40, prevR: 5, w: null, r: null, done: false }
           ]
         },
         {
-          name: '器械/滑輪髖內收', isBar: false, inc: 2.0, rest: 60, targetMin: 12, targetMax: 15,
-          tip: DEFAULT_TIPS['器械/滑輪髖內收'],
+          name: '負重哥薩克深蹲 (髖靈活度)', isBar: false, inc: 2.0, rest: 60, targetMin: 6, targetMax: 8,
+          tip: DEFAULT_TIPS['負重哥薩克深蹲 (髖靈活度)'],
           sets: [
-            { tag: 'S', prevW: 45, prevR: 14, w: null, r: null, done: false },
-            { tag: 'S', prevW: 45, prevR: 13, w: null, r: null, done: false },
-            { tag: 'S', prevW: 45, prevR: 12, w: null, r: null, done: false }
+            { tag: 'S', prevW: 10, prevR: 6, w: null, r: null, done: false },
+            { tag: 'S', prevW: 10, prevR: 6, w: null, r: null, done: false }
           ]
         }
       ]
@@ -1057,21 +1554,114 @@ const DEFAULT_DATA = {
   ]
 };
 
-let state = JSON.parse(localStorage.getItem('OBSIDIAN_V3_STATE')) || DEFAULT_DATA;
+function cloneData(obj) {
+  return JSON.parse(JSON.stringify(obj));
+}
 
-if (!state.undoStack) state.undoStack = [];
-state.days.forEach(d => {
-  if (typeof d.dayDone === 'undefined') d.dayDone = false;
-  d.exercises.forEach(ex => {
-    if (typeof ex.tip === 'undefined') ex.tip = DEFAULT_TIPS[ex.name] || '';
-    if (typeof ex.targetMin === 'undefined') {
-      ex.targetMin = Math.max(5, (ex.targetMax || 8) - 3);
+function normalizeState(raw) {
+  const s = raw && typeof raw === 'object' && Array.isArray(raw.days) ? raw : cloneData(DEFAULT_DATA);
+  if (typeof s.week !== 'number' || s.week < 1) s.week = 1;
+  if (!s.phase) s.phase = 'bulk';
+  if (typeof s.dayIdx !== 'number' || s.dayIdx < 0 || s.dayIdx >= s.days.length) s.dayIdx = 0;
+  if (!Array.isArray(s.bwLogs)) s.bwLogs = cloneData(DEFAULT_DATA.bwLogs);
+  if (!Array.isArray(s.weekArchives)) s.weekArchives = [];
+  if (!Array.isArray(s.undoStack)) s.undoStack = [];
+  if (!s.migrations || typeof s.migrations !== 'object') s.migrations = {};
+
+  // One-time non-destructive migration: Monday leg day -> vertical jump + explosive power + hip mobility (<60 min, 13 sets)
+  // Strict rule: inherit saved data ONLY for exercises with the exact same name (matching set tags); never inherit across different exercises.
+  let didMigrate = false;
+  if (!s.migrations.legJumpMobility60V2 && s.days[0] && Array.isArray(s.days[0].exercises)) {
+    const oldMon = s.days[0];
+    const prevByName = {};
+    oldMon.exercises.forEach(ex => {
+      if (ex && ex.name) prevByName[ex.name] = ex;
+    });
+
+    const nextMon = cloneData(DEFAULT_DATA.days[0]);
+    nextMon.dayDone = !!oldMon.dayDone;
+    nextMon.skipped = !!oldMon.skipped;
+    nextMon.holdNextWeek = !!oldMon.holdNextWeek;
+    if (oldMon.warmup && typeof oldMon.warmup.done === 'boolean') {
+      nextMon.warmup.done = oldMon.warmup.done;
     }
+
+    nextMon.exercises.forEach(newEx => {
+      const oldEx = prevByName[newEx.name];
+      if (!oldEx || !Array.isArray(oldEx.sets)) return; // Different/new exercise: do NOT inherit anything
+
+      // Match sets by tag order (S -> S, TOP -> TOP, BACK -> BACK) to prevent scrambling weights
+      const usedOldIdx = new Set();
+      newEx.sets.forEach((newSet, idx) => {
+        let matchIdx = oldEx.sets.findIndex((os, i) => !usedOldIdx.has(i) && os.tag === newSet.tag);
+        if (matchIdx === -1 && idx < oldEx.sets.length && !usedOldIdx.has(idx)) {
+          matchIdx = idx;
+        }
+        if (matchIdx !== -1) {
+          usedOldIdx.add(matchIdx);
+          const os = oldEx.sets[matchIdx];
+          if (typeof os.prevW === 'number' && !isNaN(os.prevW)) newSet.prevW = os.prevW;
+          if (typeof os.prevR === 'number' && !isNaN(os.prevR)) newSet.prevR = os.prevR;
+          if (os.w !== undefined) newSet.w = os.w;
+          if (os.r !== undefined) newSet.r = os.r;
+          if (typeof os.done === 'boolean') newSet.done = os.done;
+        }
+      });
+    });
+
+    s.days[0] = nextMon;
+    s.migrations.jumpLegV2 = true;
+    s.migrations.legJumpMobility60V1 = true;
+    s.migrations.legJumpWeightsV2 = true;
+    s.migrations.legJumpMobility60V2 = true;
+    didMigrate = true;
+  }
+  s.days.forEach(d => {
+    if (typeof d.dayDone === 'undefined') d.dayDone = false;
+    if (typeof d.skipped === 'undefined') d.skipped = false;
+    if (typeof d.holdNextWeek === 'undefined') d.holdNextWeek = false;
+    if (!d.warmup) d.warmup = { name: '動態熱身', sub: '5分鐘', done: false };
+    (d.exercises || []).forEach(ex => {
+      if (typeof ex.tip === 'undefined') ex.tip = DEFAULT_TIPS[ex.name] || '';
+      if (typeof ex.targetMin === 'undefined') {
+        ex.targetMin = Math.max(5, (ex.targetMax || 8) - 3);
+      }
+    });
   });
-});
+  if (didMigrate) {
+    try {
+      localStorage.setItem('OBSIDIAN_V3_STATE', JSON.stringify(s));
+    } catch (e) {}
+  }
+  return s;
+}
+
+let state;
+try {
+  const savedRaw = localStorage.getItem('OBSIDIAN_V3_STATE');
+  state = normalizeState(savedRaw ? JSON.parse(savedRaw) : null);
+} catch (e) {
+  state = normalizeState(null);
+}
+
+let toastTimer = null;
+function showToast(msg, type = 'normal') {
+  const el = document.getElementById('toast');
+  if (!el) return;
+  el.textContent = msg;
+  el.className = `toast show ${type === 'warn' ? 'warn' : ''}`;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => {
+    el.classList.remove('show');
+  }, 2600);
+}
 
 function save() {
-  localStorage.setItem('OBSIDIAN_V3_STATE', JSON.stringify(state));
+  try {
+    localStorage.setItem('OBSIDIAN_V3_STATE', JSON.stringify(state));
+  } catch (e) {
+    showToast('儲存空間已滿，請先匯出備份', 'warn');
+  }
 }
 
 function escapeHtml(str) {
@@ -1079,9 +1669,9 @@ function escapeHtml(str) {
 }
 
 // ============================================================================
-// 8-WEEK PERIODIZATION + DOUBLE PROGRESSION ENGINE
+// 8-WEEK PERIODIZATION + DOUBLE PROGRESSION ENGINE (WITH SKIP HOLD PROTECTION)
 // ============================================================================
-function getSetSuggestion(ex, s, phase) {
+function getSetSuggestion(ex, s, phase, day) {
   const lastW = parseFloat(s.prevW) || 0;
   const lastR = parseInt(s.prevR) || 0;
   const tMax = ex.targetMax || 8;
@@ -1100,12 +1690,17 @@ function getSetSuggestion(ex, s, phase) {
     return { w: deloadW, r: deloadR, badge: `減載${pctText}%`, type: 'deload' };
   }
 
-  // 2. Cutting Phase: Anchor Intensity
+  // 2. Previous Week Skipped Protection: Hold exact baseline, no unintended weight/rep jump
+  if (day && day.holdNextWeek) {
+    return { w: lastW, r: lastR, badge: '銜接持平', type: 'hold' };
+  }
+
+  // 3. Cutting Phase: Anchor Intensity
   if (phase === 'cut') {
     return { w: lastW, r: lastR, badge: '維持強度', type: 'hold' };
   }
 
-  // 3. Lean Bulk 8-Week Periodized Progression
+  // 4. Lean Bulk 8-Week Periodized Progression
   if (s.tag === 'TOP') {
     // In Peak Overreach Week (W7), push PR aggressively if hit >=4 reps last week
     const repThreshold = (cyc.cWeek === 7) ? 4 : 5;
@@ -1135,16 +1730,20 @@ function getSetSuggestion(ex, s, phase) {
   }
 }
 
-function getBest1RM(ex) {
+function getBest1RM(ex, day) {
   if (ex.inc === 0) return null;
   let max1rm = 0;
+  const ignoreCurrent = day && day.skipped;
   ex.sets.forEach(s => {
-    const w = s.done && s.w !== null ? parseFloat(s.w) : parseFloat(s.prevW) || 0;
-    const r = s.done && s.r !== null ? parseInt(s.r) : parseInt(s.prevR) || 0;
-    const est = w * (1 + r / 30);
-    if (est > max1rm) max1rm = est;
+    const useCur = !ignoreCurrent && s.done && s.w !== null && s.r !== null;
+    const w = useCur ? parseFloat(s.w) : parseFloat(s.prevW) || 0;
+    const r = useCur ? parseInt(s.r) : parseInt(s.prevR) || 0;
+    if (w > 0 && r > 0) {
+      const est = w * (1 + r / 30);
+      if (est > max1rm) max1rm = est;
+    }
   });
-  return Math.round(max1rm);
+  return max1rm > 0 ? Math.round(max1rm) : null;
 }
 
 function renderHeader() {
@@ -1185,8 +1784,15 @@ function renderHeader() {
 
 function renderDays() {
   document.getElementById('dayStrip').innerHTML = state.days.map((d, i) => {
+    const classes = [
+      'day-btn',
+      i === state.dayIdx ? 'active' : '',
+      d.dayDone ? 'all-done' : '',
+      d.skipped ? 'is-skipped' : '',
+      !d.skipped && d.holdNextWeek ? 'is-hold' : ''
+    ].filter(Boolean).join(' ');
     return `
-      <div class="day-btn ${i === state.dayIdx ? 'active' : ''} ${d.dayDone ? 'all-done' : ''}" onclick="selectDay(${i})">
+      <div class="${classes}" onclick="selectDay(${i})">
         <span class="d-label">${d.name}</span>
         <span class="d-title">${d.title}</span>
         <div class="day-dot"></div>
@@ -1204,7 +1810,56 @@ function autoResizeAllTips() {
 
 function renderWorkout() {
   const day = state.days[state.dayIdx];
+  const isLocked = day.dayDone || day.skipped;
+
+  let totalSets = 0;
+  let doneSets = 0;
+  let dayVol = 0;
+  day.exercises.forEach(ex => {
+    ex.sets.forEach(s => {
+      totalSets++;
+      if (!day.skipped && s.done) {
+        doneSets++;
+        if (ex.inc > 0 && s.w !== null && s.r !== null) {
+          dayVol += (parseFloat(s.w) || 0) * (parseInt(s.r) || 0);
+        }
+      }
+    });
+  });
+  const pct = totalSets ? Math.round((doneSets / totalSets) * 100) : 0;
+
   let html = `
+    <div class="progress-card">
+      <div class="progress-meta">
+        <span>${day.skipped ? '今日狀態：<strong style="color:var(--skip-tag);">已跳過</strong>' : `今日進度：<strong>${doneSets}/${totalSets} 組</strong> (${pct}%)`}</span>
+        <span style="display:inline-flex; align-items:center; gap:6px;">
+          <span>${day.skipped ? '不計入結算' : (dayVol > 0 ? `容量 ${Math.round(dayVol).toLocaleString()} kg` : '待開始')}</span>
+          ${!day.skipped && doneSets > 0 ? `<button class="mini-btn" style="padding:2px 6px; font-size:0.64rem;" onclick="copyDaySummary()" title="複製今日訓練戰報">複製戰報</button>` : ''}
+        </span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill ${day.skipped ? 'skipped' : ''}" style="width:${day.skipped ? 100 : pct}%;"></div>
+      </div>
+    </div>
+  `;
+
+  if (day.skipped) {
+    html += `
+      <div class="status-banner">
+        <span>⏭ <b>今日已跳過</b>：結算時會完整保留原基準，下週將自動鎖定原重量與次數（不增重），避免計算錯誤。</span>
+        <button class="status-banner-btn" onclick="toggleSkipDay()">恢復訓練</button>
+      </div>
+    `;
+  } else if (day.holdNextWeek) {
+    html += `
+      <div class="status-banner">
+        <span>🔒 <b>上週曾跳過此日</b>：本週已自動鎖定原重量與次數以安全銜接，完訓結算後即恢復漸進增重。</span>
+        <button class="status-banner-btn" onclick="clearHoldNextWeek()">改為漸進</button>
+      </div>
+    `;
+  }
+
+  html += `
     <div class="warmup-bar ${day.warmup.done ? 'done' : ''}" onclick="toggleWarmup()">
       <div>
         <div class="warmup-title">🔥 ${day.warmup.name}</div>
@@ -1215,18 +1870,17 @@ function renderWorkout() {
   `;
 
   html += day.exercises.map((ex, exIdx) => {
-    const best1rm = getBest1RM(ex);
+    const best1rm = getBest1RM(ex, day);
     const tMin = ex.targetMin || Math.max(5, (ex.targetMax || 8) - 3);
     const tMax = ex.targetMax || 8;
 
-    const maxWeightSet = ex.sets.reduce((m, s) => {
-      const sug = getSetSuggestion(ex, s, state.phase);
-      const curW = s.w !== null ? s.w : sug.w;
-      return Math.max(m, curW);
-    }, 0);
+    const nextPendingSet = ex.sets.find(s => !s.done) || ex.sets[ex.sets.length - 1];
+    const activeWeightSet = nextPendingSet
+      ? (nextPendingSet.w !== null ? nextPendingSet.w : getSetSuggestion(ex, nextPendingSet, state.phase, day).w)
+      : 20;
 
     const rowsHtml = ex.sets.map((s, sIdx) => {
-      const sug = getSetSuggestion(ex, s, state.phase);
+      const sug = getSetSuggestion(ex, s, state.phase, day);
       const dispW = s.w !== null ? s.w : sug.w;
       const dispR = s.r !== null ? s.r : sug.r;
 
@@ -1240,21 +1894,21 @@ function renderWorkout() {
       const isHold = sug.type === 'hold';
       const isDeload = sug.type === 'deload';
 
-      const disabledAttr = day.dayDone ? 'disabled' : '';
+      const disabledAttr = isLocked ? 'disabled' : '';
 
       return `
-        <div class="set-row ${s.done ? 'done' : ''}">
-          <div class="set-tag ${tagClass}" ${day.dayDone ? '' : `onclick="cycleSetTag(${exIdx}, ${sIdx})"`}>${tagLabel}</div>
+        <div class="set-row ${s.done && !day.skipped ? 'done' : ''}">
+          <div class="set-tag ${tagClass}" ${isLocked ? '' : `onclick="cycleSetTag(${exIdx}, ${sIdx})"`}>${tagLabel}</div>
           <div class="prev-col">${s.prevW}×${s.prevR}</div>
           <div class="input-wrap">
-            <input type="number" step="0.5" class="set-input" id="w_${exIdx}_${sIdx}" value="${dispW}" ${disabledAttr} oninput="liveEditSet(${exIdx}, ${sIdx})">
-            ${!day.dayDone && !s.done && isWeightUp ? `<span class="delta-pill pr">${sug.badge}</span>` : ''}
-            ${!day.dayDone && !s.done && isHold ? `<span class="delta-pill hold">${sug.badge}</span>` : ''}
-            ${!day.dayDone && !s.done && isDeload ? `<span class="delta-pill deload">${sug.badge}</span>` : ''}
+            <input type="number" step="0.5" inputmode="decimal" class="set-input" id="w_${exIdx}_${sIdx}" value="${dispW}" ${disabledAttr} oninput="liveEditSet(${exIdx}, ${sIdx})">
+            ${!isLocked && !s.done && isWeightUp ? `<span class="delta-pill pr">${sug.badge}</span>` : ''}
+            ${!isLocked && !s.done && isHold ? `<span class="delta-pill hold">${sug.badge}</span>` : ''}
+            ${!isLocked && !s.done && isDeload ? `<span class="delta-pill deload">${sug.badge}</span>` : ''}
           </div>
           <div class="input-wrap">
-            <input type="number" class="set-input" id="r_${exIdx}_${sIdx}" value="${dispR}" ${disabledAttr} oninput="liveEditSet(${exIdx}, ${sIdx})">
-            ${!day.dayDone && !s.done && isRepUp ? `<span class="delta-pill">${sug.badge}</span>` : ''}
+            <input type="number" inputmode="numeric" class="set-input" id="r_${exIdx}_${sIdx}" value="${dispR}" ${disabledAttr} oninput="liveEditSet(${exIdx}, ${sIdx})">
+            ${!isLocked && !s.done && isRepUp ? `<span class="delta-pill">${sug.badge}</span>` : ''}
           </div>
           <button class="set-check" ${disabledAttr} onclick="completeSet(${exIdx}, ${sIdx})">✓</button>
         </div>
@@ -1262,7 +1916,7 @@ function renderWorkout() {
     }).join('');
 
     return `
-      <div class="ex-card">
+      <div class="ex-card" style="${day.skipped ? 'opacity:0.55;' : ''}">
         <div class="ex-top">
           <span class="ex-name">${ex.name}</span>
           ${best1rm ? `<span class="e1rm-badge">1RM ${best1rm}kg</span>` : ''}
@@ -1280,14 +1934,18 @@ function renderWorkout() {
         ${rowsHtml}
         <div class="tip-wrap">
           <span class="tip-icon">// TIP</span>
-          <textarea rows="1" class="tip-input" placeholder="寫下給自己的動作提醒..." ${day.dayDone ? 'disabled' : ''} oninput="updateTip(${exIdx}, this)">${escapeHtml(ex.tip)}</textarea>
+          <textarea rows="1" class="tip-input" placeholder="寫下給自己的動作提醒..." ${isLocked ? 'disabled' : ''} oninput="updateTip(${exIdx}, this)">${escapeHtml(ex.tip)}</textarea>
         </div>
         <div class="card-actions">
-          <div style="display:flex; gap:6px;">
-            <button class="mini-btn" ${day.dayDone ? 'disabled style="opacity:0.4;"' : ''} onclick="addSet(${exIdx})">+ 組</button>
-            <button class="mini-btn" ${day.dayDone ? 'disabled style="opacity:0.4;"' : ''} onclick="removeSet(${exIdx})">- 組</button>
+          <div style="display:flex; gap:5px; flex-wrap:wrap;">
+            <button class="mini-btn" ${isLocked ? 'disabled style="opacity:0.4;"' : ''} onclick="addSet(${exIdx})">+ 組</button>
+            <button class="mini-btn" ${isLocked ? 'disabled style="opacity:0.4;"' : ''} onclick="removeSet(${exIdx})">- 組</button>
+            <button class="mini-btn" ${isLocked ? 'disabled style="opacity:0.4;"' : ''} title="編輯動作設定" onclick="openEditExModal(${exIdx})">✎</button>
+            <button class="mini-btn" ${isLocked || exIdx === 0 ? 'disabled style="opacity:0.35;"' : ''} title="上移" onclick="moveExercise(${exIdx}, -1)">↑</button>
+            <button class="mini-btn" ${isLocked || exIdx === day.exercises.length - 1 ? 'disabled style="opacity:0.35;"' : ''} title="下移" onclick="moveExercise(${exIdx}, 1)">↓</button>
+            <button class="mini-btn danger" ${isLocked ? 'disabled style="opacity:0.35;"' : ''} onclick="deleteExercise(${exIdx})">✕ 刪動作</button>
           </div>
-          ${ex.isBar ? `<button class="mini-btn" style="color:var(--accent); border-color:rgba(204,255,0,0.3);" onclick="openPlates('${ex.name}', ${maxWeightSet})">槓片 (${maxWeightSet}kg)</button>` : ''}
+          ${ex.isBar ? `<button class="mini-btn" style="color:var(--accent); border-color:rgba(204,255,0,0.3); white-space:nowrap;" onclick="openPlates(${exIdx}, ${activeWeightSet})">槓片 (${activeWeightSet}kg)</button>` : ''}
         </div>
       </div>
     `;
@@ -1296,15 +1954,198 @@ function renderWorkout() {
   document.getElementById('workoutList').innerHTML = html;
 
   const finishBtn = document.getElementById('btnFinishDay');
-  if (day.dayDone) {
+  const skipBtn = document.getElementById('btnSkipDay');
+  if (day.skipped) {
+    finishBtn.className = 'finish-day-btn';
+    finishBtn.disabled = true;
+    finishBtn.style.opacity = '0.45';
+    finishBtn.innerText = '已跳過今日訓練';
+    skipBtn.className = 'skip-day-btn active';
+    skipBtn.innerText = '⤺ 取消跳過';
+  } else if (day.dayDone) {
     finishBtn.className = 'finish-day-btn done-today';
-    finishBtn.innerText = `✓ 今日訓練已完成（點擊可解鎖修改）`;
+    finishBtn.disabled = false;
+    finishBtn.style.opacity = '1';
+    finishBtn.innerText = '✓ 今日訓練已完成（點擊解鎖）';
+    skipBtn.className = 'skip-day-btn';
+    skipBtn.innerText = '⏭ 跳過今日';
   } else {
     finishBtn.className = 'finish-day-btn';
-    finishBtn.innerText = `✓ 完成今日訓練`;
+    finishBtn.disabled = false;
+    finishBtn.style.opacity = '1';
+    finishBtn.innerText = '✓ 完成今日訓練';
+    skipBtn.className = 'skip-day-btn';
+    skipBtn.innerText = '⏭ 跳過今日';
+  }
+
+  const addExBtn = document.getElementById('btnAddEx');
+  if (addExBtn) {
+    addExBtn.disabled = isLocked;
+    addExBtn.style.opacity = isLocked ? '0.35' : '1';
+    addExBtn.style.cursor = isLocked ? 'not-allowed' : 'pointer';
   }
 
   autoResizeAllTips();
+}
+
+let editingExIdx = null;
+
+function openAddExModal() {
+  const day = state.days[state.dayIdx];
+  if (day.dayDone || day.skipped) return;
+  editingExIdx = null;
+  document.getElementById('exModalTitle').innerText = '新增訓練動作';
+  document.getElementById('exModalSubmitBtn').innerText = '加入今日課表';
+  document.getElementById('addExDayBadge').innerText = `${day.name}・${day.title}`;
+  document.getElementById('newExName').value = '';
+  document.getElementById('newExWeight').value = '20';
+  document.getElementById('newExWeight').disabled = false;
+  document.getElementById('newExSets').value = '3';
+  document.getElementById('newExSets').disabled = false;
+  document.getElementById('newExMin').value = '8';
+  document.getElementById('newExMax').value = '12';
+  document.getElementById('newExInc').value = '2.5';
+  document.getElementById('newExRest').value = '90';
+  document.getElementById('newExTip').value = '';
+  document.getElementById('newExIsBar').checked = false;
+  document.getElementById('addExModal').classList.add('show');
+  setTimeout(() => document.getElementById('newExName').focus(), 60);
+}
+
+function openEditExModal(exIdx) {
+  const day = state.days[state.dayIdx];
+  if (day.dayDone || day.skipped) return;
+  const ex = day.exercises[exIdx];
+  if (!ex) return;
+  editingExIdx = exIdx;
+  document.getElementById('exModalTitle').innerText = '編輯動作設定';
+  document.getElementById('exModalSubmitBtn').innerText = '儲存修改';
+  document.getElementById('addExDayBadge').innerText = `${day.name}・${day.title}`;
+  document.getElementById('newExName').value = ex.name || '';
+  document.getElementById('newExWeight').value = ex.sets[0] ? ex.sets[0].prevW : 20;
+  document.getElementById('newExWeight').disabled = true;
+  document.getElementById('newExSets').value = ex.sets.length;
+  document.getElementById('newExSets').disabled = true;
+  document.getElementById('newExMin').value = ex.targetMin || 8;
+  document.getElementById('newExMax').value = ex.targetMax || 12;
+  document.getElementById('newExInc').value = ex.inc ?? 2.5;
+  document.getElementById('newExRest').value = ex.rest ?? 90;
+  document.getElementById('newExTip').value = ex.tip || '';
+  document.getElementById('newExIsBar').checked = !!ex.isBar;
+  document.getElementById('addExModal').classList.add('show');
+  setTimeout(() => document.getElementById('newExName').focus(), 60);
+}
+
+function confirmAddExercise() {
+  const day = state.days[state.dayIdx];
+  if (day.dayDone || day.skipped) return;
+  const name = document.getElementById('newExName').value.trim();
+  if (!name) {
+    showToast('請輸入動作名稱', 'warn');
+    document.getElementById('newExName').focus();
+    return;
+  }
+  const tMin = Math.max(1, parseInt(document.getElementById('newExMin').value) || 8);
+  const tMax = Math.max(tMin, parseInt(document.getElementById('newExMax').value) || 12);
+  const inc = Math.max(0, parseFloat(document.getElementById('newExInc').value) || 0);
+  const rest = Math.max(0, parseInt(document.getElementById('newExRest').value) || 0);
+  const tip = document.getElementById('newExTip').value.trim();
+  const isBar = document.getElementById('newExIsBar').checked;
+
+  if (editingExIdx !== null && day.exercises[editingExIdx]) {
+    const ex = day.exercises[editingExIdx];
+    ex.name = name;
+    ex.targetMin = tMin;
+    ex.targetMax = tMax;
+    ex.inc = inc;
+    ex.rest = rest;
+    ex.tip = tip;
+    ex.isBar = isBar;
+    editingExIdx = null;
+    document.getElementById('addExModal').classList.remove('show');
+    save();
+    renderAll();
+    showToast(`✓ 已更新「${name}」`);
+    return;
+  }
+
+  const weight = Math.max(0, parseFloat(document.getElementById('newExWeight').value) || 0);
+  const setCount = Math.min(10, Math.max(1, parseInt(document.getElementById('newExSets').value) || 3));
+
+  const sets = [];
+  for (let i = 0; i < setCount; i++) {
+    sets.push({ tag: 'S', prevW: weight, prevR: tMin, w: null, r: null, done: false });
+  }
+
+  day.exercises.push({
+    name,
+    isBar,
+    inc,
+    rest,
+    targetMin: tMin,
+    targetMax: tMax,
+    tip,
+    sets
+  });
+
+  document.getElementById('addExModal').classList.remove('show');
+  save();
+  renderAll();
+  showToast(`✓ 已新增「${name}」`);
+}
+
+function copyDaySummary() {
+  const day = state.days[state.dayIdx];
+  const cyc = getCyclePhaseInfo(state.week);
+  const lines = [`OBSIDIAN BLOCK ${cyc.blockNum} W${cyc.cWeek} (${cyc.name}) — ${day.name}・${day.title}`];
+  let totalVol = 0;
+  day.exercises.forEach(ex => {
+    const doneList = ex.sets.filter(s => s.done).map(s => {
+      const w = s.w !== null ? s.w : s.prevW;
+      const r = s.r !== null ? s.r : s.prevR;
+      if (ex.inc > 0) totalVol += (parseFloat(w) || 0) * (parseInt(r) || 0);
+      return `${s.tag === 'S' ? '' : s.tag + ' '}${w}×${r}`;
+    });
+    if (doneList.length) {
+      lines.push(`• ${ex.name}：${doneList.join(' / ')}`);
+    }
+  });
+  if (totalVol > 0) lines.push(`總容量：${Math.round(totalVol).toLocaleString()} kg`);
+  const text = lines.join('\n');
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(() => showToast('✓ 已複製今日訓練戰報')).catch(() => showToast('複製失敗', 'warn'));
+  } else {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); showToast('✓ 已複製今日訓練戰報'); } catch (e) {}
+    document.body.removeChild(ta);
+  }
+}
+
+function deleteExercise(exIdx) {
+  const day = state.days[state.dayIdx];
+  if (day.dayDone || day.skipped) return;
+  const ex = day.exercises[exIdx];
+  if (!ex) return;
+  if (!confirm(`確定要從「${day.name}・${day.title}」刪除動作「${ex.name}」嗎？`)) return;
+  day.exercises.splice(exIdx, 1);
+  save();
+  renderAll();
+  showToast(`已刪除「${ex.name}」`, 'warn');
+}
+
+function moveExercise(exIdx, dir) {
+  const day = state.days[state.dayIdx];
+  if (day.dayDone || day.skipped) return;
+  const targetIdx = exIdx + dir;
+  if (targetIdx < 0 || targetIdx >= day.exercises.length) return;
+  const tmp = day.exercises[exIdx];
+  day.exercises[exIdx] = day.exercises[targetIdx];
+  day.exercises[targetIdx] = tmp;
+  save();
+  renderWorkout();
 }
 
 function updateTip(exIdx, el) {
@@ -1315,22 +2156,42 @@ function updateTip(exIdx, el) {
 }
 
 function liveEditSet(exIdx, sIdx) {
-  const s = state.days[state.dayIdx].exercises[exIdx].sets[sIdx];
+  const day = state.days[state.dayIdx];
+  if (day.dayDone || day.skipped) return;
+  const s = day.exercises[exIdx].sets[sIdx];
   const wVal = parseFloat(document.getElementById(`w_${exIdx}_${sIdx}`).value);
   const rVal = parseInt(document.getElementById(`r_${exIdx}_${sIdx}`).value);
   if (!isNaN(wVal)) s.w = wVal;
   if (!isNaN(rVal)) s.r = rVal;
   save();
+  if (s.done) {
+    renderStats();
+  }
+}
+
+function getBaselineBest1RM(ex) {
+  if (ex.inc === 0) return 0;
+  let max1rm = 0;
+  ex.sets.forEach(s => {
+    const w = parseFloat(s.prevW) || 0;
+    const r = parseInt(s.prevR) || 0;
+    if (w > 0 && r > 0) {
+      const est = w * (1 + r / 30);
+      if (est > max1rm) max1rm = est;
+    }
+  });
+  return Math.round(max1rm);
 }
 
 function completeSet(exIdx, sIdx) {
   const day = state.days[state.dayIdx];
-  if (day.dayDone) return;
+  if (day.dayDone || day.skipped) return;
   const ex = day.exercises[exIdx];
   const s = ex.sets[sIdx];
   const wVal = parseFloat(document.getElementById(`w_${exIdx}_${sIdx}`).value);
   const rVal = parseInt(document.getElementById(`r_${exIdx}_${sIdx}`).value);
 
+  const prevBest = getBaselineBest1RM(ex);
   if (!isNaN(wVal)) s.w = wVal;
   if (!isNaN(rVal)) s.r = rVal;
   s.done = !s.done;
@@ -1338,39 +2199,45 @@ function completeSet(exIdx, sIdx) {
   save();
   renderDays();
   renderWorkout();
+  renderStats();
 
-  if (s.done && ex.rest > 0) {
-    runTimer(ex.rest);
+  if (s.done) {
+    if (ex.inc > 0 && s.w > 0 && s.r > 0) {
+      const setEst = Math.round(s.w * (1 + s.r / 30));
+      if (prevBest > 0 && setEst > prevBest) {
+        showToast(`🏆 NEW PR! ${ex.name} 1RM ${setEst}kg (+${setEst - prevBest}kg)`);
+        if (navigator.vibrate) navigator.vibrate([80, 50, 120]);
+      }
+    }
+    if (ex.rest > 0) {
+      runTimer(ex.rest);
+    }
   }
 }
 
-// BOTTOM BUTTON TOGGLE: Strict Lock & Unlock on Re-click
+// BOTTOM BUTTON TOGGLE: Lock & Unlock (Preserves checked sets on unlock!)
 function toggleTodayWorkout() {
   const day = state.days[state.dayIdx];
-  
+  if (day.skipped) return;
+
   if (day.dayDone) {
-    if (confirm(`要解除「${day.name}・${day.title}」的鎖定以重新修改數值嗎？`)) {
+    if (confirm(`要解除「${day.name}・${day.title}」的鎖定以修改數值嗎？（已勾選的組別將保留）`)) {
       day.dayDone = false;
-      day.exercises.forEach(ex => {
-        ex.sets.forEach(s => {
-          s.done = false;
-        });
-      });
       save();
       renderAll();
+      showToast('已解鎖今日訓練，保留原勾選紀錄');
     }
   } else {
-    if (!confirm(`確定要完成「${day.name}・${day.title}」今日訓練並鎖定數值嗎？
-鎖定後所有重量與次數選項將無法調整，直到按下頂部「下週結算」或再次點擊底部按鈕解鎖為止。`)) return;
-    
+    if (!confirm(`確定要完成「${day.name}・${day.title}」今日訓練並鎖定數值嗎？\n鎖定後可隨時再次點擊此按鈕解鎖修改。`)) return;
+
     day.warmup.done = true;
     day.exercises.forEach((ex, exIdx) => {
       ex.sets.forEach((s, sIdx) => {
         const wInput = document.getElementById(`w_${exIdx}_${sIdx}`);
         const rInput = document.getElementById(`r_${exIdx}_${sIdx}`);
-        const sug = getSetSuggestion(ex, s, state.phase);
-        const wVal = wInput ? parseFloat(wInput.value) : null;
-        const rVal = rInput ? parseInt(rInput.value) : null;
+        const sug = getSetSuggestion(ex, s, state.phase, day);
+        const wVal = wInput ? parseFloat(wInput.value) : NaN;
+        const rVal = rInput ? parseInt(rInput.value) : NaN;
         s.w = !isNaN(wVal) ? wVal : (s.w !== null ? s.w : sug.w);
         s.r = !isNaN(rVal) ? rVal : (s.r !== null ? s.r : sug.r);
         s.done = true;
@@ -1380,52 +2247,117 @@ function toggleTodayWorkout() {
     stopTimer();
     save();
     renderAll();
+    showToast(`✓ ${day.name}・${day.title} 已完訓鎖定`);
   }
 }
 
-// TOP BUTTON: Advance to Next Week (Preserves pre-deload baseline during Deload Weeks!)
+// SKIP DAY: Safely skip missed workout without advancing weight or corrupting stats
+function toggleSkipDay() {
+  const day = state.days[state.dayIdx];
+  if (day.skipped) {
+    day.skipped = false;
+    save();
+    renderAll();
+    showToast(`已恢復「${day.name}・${day.title}」訓練`);
+  } else {
+    if (!confirm(`確定要跳過「${day.name}・${day.title}」嗎？\n跳過後本週不計入組數與容量，結算時將保留原基準，下週自動維持原重量不增重。`)) return;
+    day.skipped = true;
+    day.dayDone = false;
+    day.warmup.done = false;
+    day.exercises.forEach(ex => {
+      ex.sets.forEach(s => {
+        s.w = null;
+        s.r = null;
+        s.done = false;
+      });
+    });
+    stopTimer();
+    save();
+    renderAll();
+    showToast(`⏭ 已跳過 ${day.name}，下週將鎖定原基準`, 'warn');
+  }
+}
+
+function clearHoldNextWeek() {
+  const day = state.days[state.dayIdx];
+  if (!day.holdNextWeek) return;
+  day.holdNextWeek = false;
+  save();
+  renderAll();
+  showToast('已切回正常漸進建議');
+}
+
+function captureMainLiftsSnapshot() {
+  const targets = ['槓鈴背深蹲', '平板槓鈴臥推', '羅馬尼亞硬舉 (RDL)'];
+  const snap = {};
+  state.days.forEach(d => {
+    d.exercises.forEach(ex => {
+      if (targets.includes(ex.name)) {
+        const rm = getBest1RM(ex, d);
+        if (rm) snap[ex.name] = rm;
+      }
+    });
+  });
+  return snap;
+}
+
+// TOP BUTTON: Advance to Next Week (Preserves pre-deload & skipped baselines!)
 function advanceNextWeek() {
   const curCyc = getCyclePhaseInfo(state.week);
   const nextCyc = getCyclePhaseInfo(state.week + 1);
 
-  if (!confirm(`確定要結算 W${curCyc.cWeek} (${curCyc.name}) 並推進至 W${nextCyc.cWeek} (${nextCyc.name}) 嗎？
-（若誤觸可隨時點選頂部「⤺ 返回上週」復原）`)) {
+  if (!confirm(`確定要結算 W${curCyc.cWeek} (${curCyc.name}) 並推進至 W${nextCyc.cWeek} (${nextCyc.name}) 嗎？\n（已跳過或未練的日期將保留原基準且下週不增重；若誤觸可隨時點選「⤺ 返回上週」）`)) {
     return;
   }
 
-  const snapshot = JSON.parse(JSON.stringify({
+  const snapshot = cloneData({
     week: state.week,
     days: state.days,
     weekArchives: state.weekArchives
-  }));
+  });
   if (!state.undoStack) state.undoStack = [];
   state.undoStack.push(snapshot);
   if (state.undoStack.length > 5) state.undoStack.shift();
 
   let completedCount = 0;
+  let skippedDays = 0;
+  let totalVolume = 0;
+  const liftsSnap = captureMainLiftsSnapshot();
+
   state.days.forEach(d => {
-    d.warmup.done = false;
-    d.dayDone = false;
+    const dayHasDoneSet = !d.skipped && d.exercises.some(ex => ex.sets.some(s => s.done));
+    const shouldHold = d.skipped || (!d.dayDone && !dayHasDoneSet);
+
+    if (d.skipped) skippedDays++;
+
     d.exercises.forEach(ex => {
       ex.sets.forEach(s => {
-        const sug = getSetSuggestion(ex, s, state.phase);
-        const actualW = s.w !== null ? s.w : sug.w;
-        const actualR = s.r !== null ? s.r : sug.r;
-        if (s.done || s.w !== null || s.r !== null) {
+        if (!shouldHold && s.done) {
+          const sug = getSetSuggestion(ex, s, state.phase, d);
+          const actualW = s.w !== null ? s.w : sug.w;
+          const actualR = s.r !== null ? s.r : sug.r;
+
           // CRITICAL SPORTS SCIENCE LOGIC:
-          // If current week was a Deload Week (W4 or W8), DO NOT overwrite prevW/prevR with lighter deload weights!
-          // Keep the pre-deload peak baseline so Week 5 or next Block Week 1 resumes from true strength!
+          // Do NOT overwrite prevW/prevR during Deload Weeks (W4/W8)
           if (!curCyc.isDeload) {
             s.prevW = actualW;
             s.prevR = actualR;
           }
-          if (s.done || s.w !== null) completedCount++;
+          completedCount++;
+          if (ex.inc > 0) {
+            totalVolume += (parseFloat(actualW) || 0) * (parseInt(actualR) || 0);
+          }
         }
         s.w = null;
         s.r = null;
         s.done = false;
       });
     });
+
+    d.warmup.done = false;
+    d.dayDone = false;
+    d.skipped = false;
+    d.holdNextWeek = shouldHold && !curCyc.isDeload;
   });
 
   const now = new Date();
@@ -1433,12 +2365,16 @@ function advanceNextWeek() {
     week: state.week,
     phaseName: curCyc.name,
     date: `${now.getMonth()+1}/${now.getDate()}`,
-    setsDone: completedCount
+    setsDone: completedCount,
+    skippedDays,
+    totalVolume: Math.round(totalVolume),
+    lifts: liftsSnap
   });
 
   state.week += 1;
   save();
   renderAll();
+  showToast(`已推進至 W${nextCyc.cWeek} (${nextCyc.name})${skippedDays ? ` · ${skippedDays}天基準已鎖定` : ''}`);
 }
 
 function revertLastWeek() {
@@ -1452,11 +2388,12 @@ function revertLastWeek() {
 
   save();
   renderAll();
+  showToast('已復原至上一週訓練狀態');
 }
 
 function cycleSetTag(exIdx, sIdx) {
   const day = state.days[state.dayIdx];
-  if (day.dayDone) return;
+  if (day.dayDone || day.skipped) return;
   const s = day.exercises[exIdx].sets[sIdx];
   const wInput = document.getElementById(`w_${exIdx}_${sIdx}`);
   const rInput = document.getElementById(`r_${exIdx}_${sIdx}`);
@@ -1477,7 +2414,7 @@ function cycleSetTag(exIdx, sIdx) {
 
 function addSet(exIdx) {
   const day = state.days[state.dayIdx];
-  if (day.dayDone) return;
+  if (day.dayDone || day.skipped) return;
   const sets = day.exercises[exIdx].sets;
   const last = sets[sets.length - 1] || { tag: 'S', prevW: 20, prevR: 8 };
   sets.push({ tag: 'BACK', prevW: last.prevW, prevR: last.prevR, w: null, r: null, done: false });
@@ -1487,7 +2424,7 @@ function addSet(exIdx) {
 
 function removeSet(exIdx) {
   const day = state.days[state.dayIdx];
-  if (day.dayDone) return;
+  if (day.dayDone || day.skipped) return;
   const sets = day.exercises[exIdx].sets;
   if (sets.length > 1) {
     sets.pop();
@@ -1498,7 +2435,7 @@ function removeSet(exIdx) {
 
 function toggleWarmup() {
   const day = state.days[state.dayIdx];
-  if (day.dayDone) return;
+  if (day.dayDone || day.skipped) return;
   day.warmup.done = !day.warmup.done;
   save();
   renderWorkout();
@@ -1516,96 +2453,456 @@ function selectDay(i) {
   renderAll();
 }
 
-// Plate Modal
-function openPlates(name, weight) {
-  document.getElementById('pmTitle').innerText = name;
-  document.getElementById('pmSub').innerText = `${weight} kg`;
+// Plate Modal (Supports presets, custom +/-2.5kg tuning & auto warm-up ramp!)
+let currentPlateWeight = 20;
+
+function calcPlatesSide(weight) {
+  if (weight <= 20) return [];
+  let side = (weight - 20) / 2;
+  const avail = [20, 15, 10, 5, 2.5, 1.25];
+  const picked = [];
+  for (let p of avail) {
+    while (side >= p - 0.001) {
+      picked.push(p);
+      side -= p;
+    }
+  }
+  return picked;
+}
+
+function renderPlateVisual(weight) {
+  currentPlateWeight = Math.max(20, +(parseFloat(weight) || 20));
+  document.getElementById('pmSub').innerText = `${currentPlateWeight} kg`;
+  const wIn = document.getElementById('pmWeightIn');
+  if (wIn && document.activeElement !== wIn) wIn.value = currentPlateWeight;
+
   const box = document.getElementById('pmVisual');
   const txt = document.getElementById('pmText');
+  const warmEl = document.getElementById('pmWarmup');
 
-  if (weight <= 20) {
+  if (currentPlateWeight <= 20) {
     box.innerHTML = `<div class="bar-sleeve"></div><span>空槓 20kg</span>`;
     txt.innerText = '不需加槓片';
   } else {
-    let side = (weight - 20) / 2;
-    const avail = [20, 15, 10, 5, 2.5, 1.25];
-    const picked = [];
-    for (let p of avail) {
-      while (side >= p - 0.001) {
-        picked.push(p);
-        side -= p;
-      }
-    }
+    const picked = calcPlatesSide(currentPlateWeight);
     box.innerHTML = `<div class="bar-sleeve"></div>` + picked.map(p => {
       const cls = 'pl-' + String(p).replace('.', '_');
       return `<div class="pl ${cls}">${p}</div>`;
     }).join('');
-    txt.innerText = `單邊掛載：${picked.join(' + ')} kg`;
+    txt.innerText = `單邊掛載：${picked.length ? picked.join(' + ') : '0'} kg`;
   }
+
+  if (warmEl) {
+    if (currentPlateWeight >= 50) {
+      const w50 = Math.max(20, roundToStep(currentPlateWeight * 0.5, 2.5));
+      const w70 = Math.max(20, roundToStep(currentPlateWeight * 0.7, 2.5));
+      const w85 = Math.max(20, roundToStep(currentPlateWeight * 0.85, 2.5));
+      const fmt = (w) => {
+        const p = calcPlatesSide(w);
+        return `${w}kg (${p.length ? '單邊 ' + p.join('+') : '空槓'})`;
+      };
+      warmEl.style.display = 'block';
+      warmEl.innerHTML = `
+        <div class="plate-warmup-title">// 建議熱身遞進組</div>
+        <div>1. 50% × 5下：${fmt(w50)}</div>
+        <div>2. 70% × 3下：${fmt(w70)}</div>
+        <div>3. 85% × 1下：${fmt(w85)}</div>
+      `;
+    } else {
+      warmEl.style.display = 'none';
+    }
+  }
+}
+
+function adjustPlateWeight(delta) {
+  document.querySelectorAll('#pmPresets .plate-chip').forEach(el => el.classList.remove('active'));
+  renderPlateVisual(Math.max(20, +(currentPlateWeight + delta).toFixed(2)));
+}
+
+function onPlateInput(val) {
+  const num = parseFloat(val);
+  if (!isNaN(num) && num >= 20) {
+    document.querySelectorAll('#pmPresets .plate-chip').forEach(el => el.classList.remove('active'));
+    renderPlateVisual(num);
+  }
+}
+
+function openPlates(exIdx, activeWeight) {
+  const day = state.days[state.dayIdx];
+  const ex = day.exercises[exIdx];
+  if (!ex) return;
+
+  document.getElementById('pmTitle').innerText = ex.name;
+
+  const uniqueWeights = [];
+  ex.sets.forEach((s, idx) => {
+    const sug = getSetSuggestion(ex, s, state.phase, day);
+    const w = s.w !== null ? s.w : sug.w;
+    if (!uniqueWeights.some(item => item.w === w)) {
+      const lbl = s.tag === 'TOP' ? 'TOP' : (s.tag === 'BACK' ? 'BACK' : `S${idx + 1}`);
+      uniqueWeights.push({ lbl, w });
+    }
+  });
+
+  const presetsEl = document.getElementById('pmPresets');
+  presetsEl.innerHTML = uniqueWeights.map(item => `
+    <button class="plate-chip ${item.w === activeWeight ? 'active' : ''}" onclick="selectPlatePreset(this, ${item.w})">
+      ${item.lbl} ${item.w}kg
+    </button>
+  `).join('');
+
+  renderPlateVisual(activeWeight);
   document.getElementById('plateModal').classList.add('show');
 }
 
-// Timer
-let tInt = null;
-let tSec = 0;
-function drawClock() {
-  const m = String(Math.floor(tSec / 60)).padStart(2, '0');
-  const s = String(tSec % 60).padStart(2, '0');
-  document.getElementById('clock').innerText = `${m}:${s}`;
-}
-function runTimer(sec) {
-  clearInterval(tInt);
-  tSec = sec;
-  drawClock();
-  tInt = setInterval(() => {
-    tSec--;
-    drawClock();
-    if (tSec <= 0) {
-      clearInterval(tInt);
-      document.getElementById('clock').innerText = 'GO!';
-      if (navigator.vibrate) navigator.vibrate([200, 100, 200]);
-    }
-  }, 1000);
-}
-function stopTimer() {
-  clearInterval(tInt);
-  tSec = 0;
-  drawClock();
+function selectPlatePreset(btn, weight) {
+  document.querySelectorAll('#pmPresets .plate-chip').forEach(el => el.classList.remove('active'));
+  btn.classList.add('active');
+  renderPlateVisual(weight);
 }
 
-// Stats & History
+// Timestamp-based Rest Timer + Progress Bar + Screen Wake Lock
+let tInt = null;
+let timerEndAt = 0;
+let timerTotalSec = 0;
+let wakeLockSentinel = null;
+
+async function acquireWakeLock() {
+  try {
+    if ('wakeLock' in navigator && !wakeLockSentinel) {
+      wakeLockSentinel = await navigator.wakeLock.request('screen');
+      wakeLockSentinel.addEventListener('release', () => { wakeLockSentinel = null; });
+    }
+  } catch (e) {}
+}
+
+function releaseWakeLock() {
+  try {
+    if (wakeLockSentinel) {
+      wakeLockSentinel.release();
+      wakeLockSentinel = null;
+    }
+  } catch (e) {}
+}
+
+function playBeep() {
+  try {
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    if (!AudioCtx) return;
+    const ctx = new AudioCtx();
+    [0, 0.22].forEach(delay => {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = 'sine';
+      osc.frequency.value = 880;
+      gain.gain.setValueAtTime(0.18, ctx.currentTime + delay);
+      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + delay + 0.16);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(ctx.currentTime + delay);
+      osc.stop(ctx.currentTime + delay + 0.17);
+    });
+  } catch (e) {}
+}
+
+function drawClock(sec) {
+  const safeSec = Math.max(0, sec);
+  const m = String(Math.floor(safeSec / 60)).padStart(2, '0');
+  const s = String(safeSec % 60).padStart(2, '0');
+  document.getElementById('clock').innerText = `${m}:${s}`;
+}
+
+function updateTimerProgress(remMs) {
+  const bar = document.getElementById('timerProgress');
+  if (!bar) return;
+  if (!timerTotalSec || remMs <= 0) {
+    bar.style.width = '0%';
+    return;
+  }
+  const pct = Math.min(100, Math.max(0, (remMs / (timerTotalSec * 1000)) * 100));
+  bar.style.width = `${pct.toFixed(1)}%`;
+}
+
+function syncTimer() {
+  if (!timerEndAt) return;
+  const remMs = timerEndAt - Date.now();
+  const rem = Math.ceil(remMs / 1000);
+  if (rem <= 0) {
+    clearInterval(tInt);
+    tInt = null;
+    timerEndAt = 0;
+    timerTotalSec = 0;
+    updateTimerProgress(0);
+    releaseWakeLock();
+    document.getElementById('clock').innerText = 'GO!';
+    playBeep();
+    if (navigator.vibrate) navigator.vibrate([200, 100, 200]);
+    showToast('⏱ 組間休息結束，開始下一組！');
+  } else {
+    drawClock(rem);
+    updateTimerProgress(remMs);
+  }
+}
+
+function runTimer(sec) {
+  clearInterval(tInt);
+  timerTotalSec = sec;
+  timerEndAt = Date.now() + sec * 1000;
+  acquireWakeLock();
+  syncTimer();
+  tInt = setInterval(syncTimer, 250);
+}
+
+function addTimerSec(delta) {
+  if (!timerEndAt) {
+    runTimer(Math.max(15, delta));
+    return;
+  }
+  timerEndAt += delta * 1000;
+  timerTotalSec = Math.max(timerTotalSec + delta, Math.ceil((timerEndAt - Date.now()) / 1000));
+  syncTimer();
+}
+
+function stopTimer() {
+  clearInterval(tInt);
+  tInt = null;
+  timerEndAt = 0;
+  timerTotalSec = 0;
+  updateTimerProgress(0);
+  releaseWakeLock();
+  drawClock(0);
+}
+
+document.addEventListener('visibilitychange', () => {
+  if (!document.hidden && timerEndAt) {
+    acquireWakeLock();
+    syncTimer();
+  }
+});
+
+// Stats & History + SVG Visualizations
 function addBw() {
   const v = parseFloat(document.getElementById('bwIn').value);
-  if (isNaN(v) || v < 40) return;
+  if (isNaN(v) || v < 40 || v > 200) {
+    showToast('請輸入有效體重 (40–200 kg)', 'warn');
+    return;
+  }
   const d = new Date();
-  state.bwLogs.unshift({ date: `${d.getMonth()+1}/${d.getDate()}`, w: v });
+  state.bwLogs.unshift({ date: `${d.getMonth()+1}/${d.getDate()}`, w: +v.toFixed(1) });
   document.getElementById('bwIn').value = '';
   save();
   renderStats();
+  showToast(`已紀錄空腹體重 ${v.toFixed(1)} kg`);
+}
+
+function deleteBw(idx) {
+  if (state.bwLogs.length <= 1) {
+    showToast('至少保留一筆基準體重', 'warn');
+    return;
+  }
+  state.bwLogs.splice(idx, 1);
+  save();
+  renderStats();
+  showToast('已刪除該筆體重紀錄');
+}
+
+function renderBwChart() {
+  const chartEl = document.getElementById('bwChart');
+  if (!chartEl) return;
+  const pts = state.bwLogs.slice(0, 12).reverse();
+  if (pts.length < 2) {
+    chartEl.innerHTML = `<div style="text-align:center; font-size:0.74rem; color:var(--muted); padding:10px 0;">再新增 1 筆空腹體重即可繪製趨勢折線圖</div>`;
+    return;
+  }
+
+  const baseWeight = state.bwLogs.length ? state.bwLogs[state.bwLogs.length - 1].w : 79.6;
+  const W = 320, H = 104, padX = 16, padY = 16;
+  const vals = pts.map(p => p.w);
+  const minV = Math.min(...vals, baseWeight) - 0.5;
+  const maxV = Math.max(...vals, baseWeight) + 0.5;
+  const span = Math.max(0.5, maxV - minV);
+
+  const coords = pts.map((p, i) => {
+    const x = padX + (i / (pts.length - 1)) * (W - padX * 2);
+    const y = padY + ((maxV - p.w) / span) * (H - padY * 2);
+    return { x, y, ...p };
+  });
+
+  const baseY = padY + ((maxV - baseWeight) / span) * (H - padY * 2);
+  const poly = coords.map(c => `${c.x.toFixed(1)},${c.y.toFixed(1)}`).join(' ');
+  const area = `${padX},${H - padY} ${poly} ${W - padX},${H - padY}`;
+
+  const dots = coords.map(c => `<circle cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="3.2" fill="var(--accent)" />`).join('');
+  const latest = coords[coords.length - 1];
+
+  chartEl.innerHTML = `
+    <svg viewBox="0 0 ${W} ${H}" width="100%" height="104" style="display:block;">
+      <line x1="${padX}" y1="${baseY.toFixed(1)}" x2="${W - padX}" y2="${baseY.toFixed(1)}" stroke="#3f3f46" stroke-dasharray="3,3" stroke-width="1" />
+      <polygon points="${area}" fill="rgba(204,255,0,0.12)" />
+      <polyline fill="none" stroke="var(--accent)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" points="${poly}" />
+      ${dots}
+      <text x="${padX}" y="11" fill="#71717a" font-size="9" font-family="monospace">MAX ${Math.max(...vals).toFixed(1)}kg</text>
+      <text x="${W - padX}" y="11" text-anchor="end" fill="var(--accent)" font-size="9" font-weight="bold" font-family="monospace">最新 ${latest.w.toFixed(1)}kg</text>
+      <text x="${padX}" y="${H - 3}" fill="#71717a" font-size="9" font-family="monospace">${pts[0].date}</text>
+      <text x="${W - padX}" y="${H - 3}" text-anchor="end" fill="#71717a" font-size="9" font-family="monospace">${latest.date}</text>
+    </svg>
+  `;
 }
 
 function renderStats() {
+  // 1. 8-Week Cycle Grid
+  const cyc = getCyclePhaseInfo(state.week);
+  const badgeEl = document.getElementById('cycleBadge');
+  if (badgeEl) badgeEl.innerText = `BLOCK ${cyc.blockNum} · W${cyc.cWeek}/8`;
+
+  const cycleNames = ['蓄積I', '蓄積II', '強固I', '微減載', '強固II', '強固破', '巔峰PR', '全減載'];
+  const gridEl = document.getElementById('cycleGrid');
+  if (gridEl) {
+    gridEl.innerHTML = cycleNames.map((label, idx) => {
+      const wNum = idx + 1;
+      const isDeload = wNum === 4 || wNum === 8;
+      const isCur = wNum === cyc.cWeek;
+      return `
+        <div class="cycle-pill ${isDeload ? 'deload' : ''} ${isCur ? 'current' : ''}">
+          W${wNum}
+          <span class="cp-sub">${label}</span>
+        </div>
+      `;
+    }).join('');
+  }
+
+  // 2. Main Lifts 1RM Cards
+  const liftsEl = document.getElementById('mainLiftsGrid');
+  if (liftsEl) {
+    const snap = captureMainLiftsSnapshot();
+    const displayList = [
+      { key: '槓鈴背深蹲', label: '深蹲 1RM' },
+      { key: '平板槓鈴臥推', label: '臥推 1RM' },
+      { key: '羅馬尼亞硬舉 (RDL)', label: 'RDL 1RM' }
+    ];
+    const firstArch = state.weekArchives.length ? state.weekArchives[state.weekArchives.length - 1] : null;
+    liftsEl.innerHTML = displayList.map(item => {
+      const cur = snap[item.key] || 0;
+      const base = firstArch && firstArch.lifts ? firstArch.lifts[item.key] : null;
+      const diff = base ? cur - base : 0;
+      const diffStr = base ? (diff >= 0 ? `+${diff}kg` : `${diff}kg`) : '基準追蹤中';
+      return `
+        <div class="lift-tile">
+          <div class="lift-tile-name">${item.label}</div>
+          <div class="lift-tile-val">${cur ? `${cur}kg` : '--'}</div>
+          <div class="lift-tile-sub">${diffStr}</div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  // 3. Bodyweight Chart & List
+  renderBwChart();
   const el = document.getElementById('bwList');
-  el.innerHTML = state.bwLogs.slice(0, 8).map(x => {
+  el.innerHTML = state.bwLogs.slice(0, 8).map((x, idx) => {
     const diff = +(x.w - 79.6).toFixed(1);
     const sign = diff > 0 ? `+${diff}` : diff;
-    return `<div style="display:flex; justify-content:space-between; padding:6px 0; border-bottom:1px solid #222;">
+    return `<div style="display:flex; justify-content:space-between; align-items:center; padding:6px 0; border-bottom:1px solid #222;">
       <span>${x.date}</span>
-      <span style="color:var(--text); font-weight:700;">${x.w} kg <span style="color:var(--accent); font-size:0.75rem;">(${sign})</span></span>
+      <span style="color:var(--text); font-weight:700;">
+        ${x.w} kg <span style="color:var(--accent); font-size:0.75rem;">(${sign})</span>
+        <button class="bw-del-btn" title="刪除此筆" onclick="deleteBw(${idx})">✕</button>
+      </span>
     </div>`;
   }).join('');
 
+  // 4. Weekly Archive History + Volume Trend Chart
+  const volChartEl = document.getElementById('volChart');
   const histEl = document.getElementById('weekHistoryList');
   if (!state.weekArchives || !state.weekArchives.length) {
+    if (volChartEl) volChartEl.style.display = 'none';
     histEl.innerHTML = '尚未結算週次（週五練完點選頂部「下週結算 ➔」即可歸檔）';
   } else {
-    histEl.innerHTML = state.weekArchives.map(a => `
-      <div style="display:flex; justify-content:space-between; padding:6px 0; border-bottom:1px solid #222;">
-        <span>W${a.week} ${a.phaseName || ''} (${a.date} 結算)</span>
-        <span style="color:var(--accent);">完成 ${a.setsDone} 組</span>
-      </div>
-    `).join('');
+    if (volChartEl) {
+      const volPts = state.weekArchives.slice(0, 8).reverse();
+      if (volPts.length >= 2) {
+        const W = 320, H = 92, padX = 18, padY = 16;
+        const maxVol = Math.max(...volPts.map(a => a.totalVolume || 0), 100);
+        const barW = Math.min(28, ((W - padX * 2) / volPts.length) * 0.6);
+        const bars = volPts.map((a, i) => {
+          const v = a.totalVolume || 0;
+          const x = padX + (i + 0.5) * ((W - padX * 2) / volPts.length) - barW / 2;
+          const h = Math.max(4, (v / maxVol) * (H - padY * 2));
+          const y = H - padY - h;
+          return `
+            <rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${barW.toFixed(1)}" height="${h.toFixed(1)}" rx="3" fill="var(--accent)" opacity="${i === volPts.length - 1 ? 1 : 0.45}" />
+            <text x="${(x + barW / 2).toFixed(1)}" y="${H - 3}" text-anchor="middle" fill="#71717a" font-size="8.5" font-family="monospace">W${a.week}</text>
+          `;
+        }).join('');
+        volChartEl.style.display = 'block';
+        volChartEl.innerHTML = `
+          <svg viewBox="0 0 ${W} ${H}" width="100%" height="92" style="display:block;">
+            <text x="${padX}" y="11" fill="#71717a" font-size="9" font-family="monospace">週總容量趨勢 (MAX ${Math.round(maxVol).toLocaleString()}kg)</text>
+            ${bars}
+          </svg>
+        `;
+      } else {
+        volChartEl.style.display = 'none';
+      }
+    }
+    histEl.innerHTML = state.weekArchives.map(a => {
+      const skipTxt = a.skippedDays ? ` · 跳過 ${a.skippedDays} 天` : '';
+      const volTxt = a.totalVolume ? ` · ${a.totalVolume.toLocaleString()}kg` : '';
+      return `
+        <div style="display:flex; justify-content:space-between; padding:7px 0; border-bottom:1px solid #222; gap:8px;">
+          <span>W${a.week} ${a.phaseName || ''} (${a.date})</span>
+          <span style="color:var(--accent); text-align:right;">${a.setsDone}組${skipTxt}${volTxt}</span>
+        </div>
+      `;
+    }).join('');
   }
+}
+
+// Backup Export & Import (.json)
+function exportBackup() {
+  const now = new Date();
+  const y = now.getFullYear();
+  const m = String(now.getMonth() + 1).padStart(2, '0');
+  const d = String(now.getDate()).padStart(2, '0');
+  const payload = JSON.stringify({ version: '3.6', exportedAt: now.toISOString(), state }, null, 2);
+  const blob = new Blob([payload], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `obsidian-fit-backup-${y}-${m}-${d}.json`;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+  showToast('✓ 已匯出完整備份檔 (.json)');
+}
+
+function importBackup(event) {
+  const file = event.target.files && event.target.files[0];
+  event.target.value = '';
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    try {
+      const parsed = JSON.parse(reader.result);
+      const incoming = parsed && parsed.state && Array.isArray(parsed.state.days)
+        ? parsed.state
+        : (parsed && Array.isArray(parsed.days) ? parsed : null);
+      if (!incoming) {
+        showToast('備份檔格式不正確', 'warn');
+        return;
+      }
+      if (!confirm('確定要匯入此備份檔並覆蓋目前裝置的紀錄嗎？')) return;
+      state = normalizeState(incoming);
+      save();
+      renderAll();
+      goTab('W');
+      showToast('✓ 備份還原成功');
+    } catch (e) {
+      showToast('無法解析 JSON 備份檔', 'warn');
+    }
+  };
+  reader.readAsText(file);
 }
 
 // Tabs & Editor
@@ -1625,20 +2922,25 @@ function goTab(t) {
 }
 function saveJson() {
   try {
-    state.days = JSON.parse(document.getElementById('jsonBox').value);
+    const parsedDays = JSON.parse(document.getElementById('jsonBox').value);
+    if (!Array.isArray(parsedDays)) throw new Error('not array');
+    state.days = parsedDays;
+    state = normalizeState(state);
     save();
     renderAll();
     goTab('W');
+    showToast('✓ 課表已更新儲存');
   } catch (e) {
-    alert('JSON 格式錯誤');
+    showToast('JSON 格式錯誤，請檢查括號與逗號', 'warn');
   }
 }
 function resetAll() {
   if (!confirm('確定要重置所有訓練紀錄並恢復預設課表嗎？')) return;
   localStorage.removeItem('OBSIDIAN_V3_STATE');
-  state = JSON.parse(JSON.stringify(DEFAULT_DATA));
+  state = normalizeState(null);
   renderAll();
   goTab('W');
+  showToast('已重置為預設課表');
 }
 
 function renderAll() {
